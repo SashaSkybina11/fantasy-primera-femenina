@@ -1,4 +1,3 @@
-import { HiArrowsRightLeft } from "react-icons/hi2";
 import { RxCross1 } from "react-icons/rx";
 import { useEffect, useRef, useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
@@ -88,6 +87,11 @@ function NavLinks({
             label: t("nav.admin"),
             icon: "admin" as const,
             end: true,
+          },
+          {
+            to: "/admin/recovery-codes",
+            label: t("admin.recoveryCodes"),
+            icon: "admin" as const,
           },
           {
             to: "/admin/matches",

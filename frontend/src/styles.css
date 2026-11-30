@@ -1207,12 +1207,27 @@ select:focus {
 .recovery-admin__actions .button { min-height: 2.4rem; padding: 0.5rem 0.7rem; font-size: 0.78rem; }
 .recovery-code-value { display: inline-block; width: fit-content; padding: 0.45rem 0.65rem; border: 1px solid var(--border); border-radius: 8px; color: var(--accent, #ffc400); background: var(--surface-soft); font-size: 0.95rem; letter-spacing: 0.06em; }
 .auth-forgot-link { display: block; margin-top: -0.25rem; text-align: right; color: var(--accent, #ffc400); font-size: 0.88rem; }
+.recovery-codes-page .page-heading > a { display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content; }
+.recovery-admin__search { padding: 0.8rem 1.1rem; }
+.recovery-admin__search .admin-search { width: 100%; margin: 0; }
+.recovery-admin__row { align-items: stretch; }
+.recovery-admin__identity { flex: 1 1 18rem; gap: 0.42rem !important; }
+.recovery-admin__identity strong { font-size: 1rem; }
+.recovery-admin__email { overflow-wrap: anywhere; }
+.recovery-admin__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 0 1 18rem; align-content: center; gap: 0.5rem; }
+.recovery-admin__actions .button { min-width: 0; min-height: 2.75rem; padding: 0.55rem 0.65rem; white-space: normal; line-height: 1.25; }
+.recovery-admin__actions .button:last-child { grid-column: 1 / -1; }
+.recovery-admin__empty { margin: 0; padding: 1.2rem; color: var(--muted); text-align: center; }
+.recovery-status { color: #1b9f69; font-weight: 700; }
+.recovery-status--used { color: var(--muted); }
+.recovery-status--locked { color: #d98600; }
 @media (max-width: 600px) {
+  .recovery-admin__search { padding: 0.7rem; }
   .recovery-admin__row { align-items: stretch; }
+  .recovery-admin__identity { width: 100%; }
   .recovery-admin__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
-  .recovery-admin__actions .button:last-child { grid-column: 1 / -1; }
+  .recovery-admin__actions .button { min-height: 3rem; }
 }
-
 /* Team */
 .team-heading {
   display: flex;
@@ -5468,6 +5483,15 @@ dialog.app-modal.share-team-modal {
 .profile-card--password .form-actions > .button {
   flex: 0 1 auto;
   width: auto;
+}
+
+@media (max-width: 760px) {
+  .admin-page .admin-user > .recovery-admin__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    justify-content: stretch;
+  }
 }
 
 @media (max-width: 620px) {

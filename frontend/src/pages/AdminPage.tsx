@@ -14,22 +14,11 @@ export function AdminPage() {
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
   const [budgetAmounts, setBudgetAmounts] = useState<Record<string, string>>({});
-  const [recoverySearch, setRecoverySearch] = useState("");
-  const [visibleCodes, setVisibleCodes] = useState<Record<string, string>>({});
   const users = useQuery({
     queryKey: ["admin-users"],
     queryFn: api.adminUsers,
     enabled: user?.role === "ADMIN",
   });
-  const recoveryCodes = useQuery({ queryKey: ["admin-recovery-codes"], queryFn: api.adminRecoveryCodes, enabled: user?.role === "ADMIN" });
-  const revealCode = async (userId: string) => {
-    try { const result = await api.revealAdminRecoveryCode(userId); setVisibleCodes(current => ({ ...current, [userId]: result.code })); }
-    catch (error) { toast.error(error instanceof Error ? error.message : t("error.generic")); }
-  };
-  const generateCode = async (userId: string) => {
-    try { const result = await api.generateAdminRecoveryCode(userId); setVisibleCodes(current => ({ ...current, [userId]: result.code })); await queryClient.invalidateQueries({ queryKey: ["admin-recovery-codes"] }); toast.success(t("admin.recoveryGenerated")); }
-    catch (error) { toast.error(error instanceof Error ? error.message : t("error.generic")); }
-  };
   const weeks = useQuery({ queryKey: ["admin-gameweeks"], queryFn: api.adminGameweeks, enabled: user?.role === "ADMIN" });
   const selectedWeek = useQuery({ queryKey: ["admin-current-gameweek"], queryFn: api.adminCurrentGameweek, enabled: user?.role === "ADMIN" });
   const setCurrentWeek = useMutation({
@@ -79,6 +68,7 @@ export function AdminPage() {
         <Link to="/admin/matches">{t("matches.admin")} <GoArrowRight className="ui-arrow" aria-hidden="true" /></Link>
         <Link to="/admin/postponed-matches">{t("matches.postponedAdmin")} <GoArrowRight className="ui-arrow" aria-hidden="true" /></Link>
         <Link to="/admin/player-points">{t("admin.playerPointsLink")} <GoArrowRight className="ui-arrow" aria-hidden="true" /></Link>
+        <Link to="/admin/recovery-codes">{t("admin.recoveryCodes")} <GoArrowRight className="ui-arrow" aria-hidden="true" /></Link>
       </header>
       <section className="admin-card">
         <div className="admin-card__head"><h2>{t("admin.currentGameweek")}</h2></div>
@@ -87,18 +77,6 @@ export function AdminPage() {
           <option value="">{t("admin.currentGameweekAuto")}</option>
           {weeks.data?.map(week => <option key={week.id} value={week.id}>{t("gameweek.label", { number: week.number })} · {t(`gameweek.${week.status}`)}</option>)}
         </select>
-      </section>
-      <section className="admin-card recovery-admin">
-        <div className="admin-card__head"><h2>{t("admin.recoveryCodes")}</h2><span>{recoveryCodes.data?.length ?? 0}</span></div>
-        <p className="muted recovery-admin__help">{t("admin.recoveryCodesHelp")}</p>
-        <input className="admin-search" placeholder={t("admin.recoverySearch")} value={recoverySearch} onChange={event => setRecoverySearch(event.target.value)} />
-        {recoveryCodes.isPending && <p className="muted"><Loader label={t("admin.loading")} /></p>}
-        {recoveryCodes.isError && <p className="state-card state-card--error">{t("error.generic")} <button className="button button--secondary" onClick={() => void recoveryCodes.refetch()}>{t("matches.retry")}</button></p>}
-        {recoveryCodes.data?.filter(row => !recoverySearch || [row.user.name, row.user.email, row.user.fantasyTeam?.name].some(value => value?.toLowerCase().includes(recoverySearch.toLowerCase()))).map(row => <article className="admin-user recovery-admin__row" key={row.user.id}>
-          <div><strong>{row.user.fantasyTeam?.name ?? row.user.name}</strong><small>{row.user.name} · {row.user.email}</small><small>{t("admin.recoveryCreated")}: {new Intl.DateTimeFormat(locale === "uk" ? "uk-UA" : locale === "en" ? "en-GB" : "es-ES", { dateStyle: "medium", timeStyle: "short" }).format(new Date(row.createdAt))}</small><small>{t("admin.recoveryStatus")}: {row.usedAt ? t("admin.recoveryUsed") : row.lockedUntil && new Date(row.lockedUntil) > new Date() ? t("admin.recoveryLocked") : t("admin.recoveryActive")}</small>
-          {visibleCodes[row.user.id] && <code className="recovery-code-value">{visibleCodes[row.user.id]}</code>}</div>
-          <div className="recovery-admin__actions"><button type="button" className="button button--secondary" onClick={() => void revealCode(row.user.id)}>{t("admin.recoveryShow")}</button><button type="button" className="button button--secondary" disabled={!visibleCodes[row.user.id]} onClick={() => { if (visibleCodes[row.user.id]) void navigator.clipboard.writeText(visibleCodes[row.user.id]).then(() => toast.success(t("admin.recoveryCopied"))).catch(() => toast.error(t("error.generic"))); }}>{t("admin.recoveryCopy")}</button><button type="button" className="button" onClick={() => void generateCode(row.user.id)}>{t("admin.recoveryGenerate")}</button></div>
-        </article>)}
       </section>
       <section className="admin-card">
         <div className="admin-card__head">

@@ -451,6 +451,8 @@ export const portuguese: Record<TranslationKey, string> = {
   "admin.recoveryGenerate": "Gerar novo código",
   "admin.recoveryCopied": "Código copiado",
   "admin.recoveryGenerated": "Novo código gerado",
+  "admin.recoveryNoResults": "Não foram encontrados participantes para esta pesquisa.",
+  "admin.recoveryNoUsers": "Ainda não há participantes.",
   "adminStats.eyebrow": "Administração",
   "adminStats.title": "Pontos das jogadoras",
   "adminStats.description":

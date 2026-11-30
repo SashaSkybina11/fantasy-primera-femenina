@@ -33,6 +33,7 @@ import { AdminSupportPage } from "./pages/AdminSupportPage";
 import { AdminPostponedMatchesPage } from "./pages/AdminPostponedMatchesPage";
 import { IdealFivePage } from "./pages/IdealFivePage";
 import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
+import { AdminRecoveryCodesPage } from "./pages/AdminRecoveryCodesPage";
 
 function ProtectedLayout() {
   const { user, isLoading } = useAuth();
@@ -64,6 +65,7 @@ export function App() {
         <Route path="/admin/notifications" element={<AdminNotificationsPage />} />
         <Route path="/admin/players" element={<AdminPlayersPage />} />
         <Route path="/admin/friend-leagues" element={<AdminFriendLeaguesPage />} />
+        <Route path="/admin/recovery-codes" element={<AdminRecoveryCodesPage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/admin/users" element={<AdminPage />} />
         <Route

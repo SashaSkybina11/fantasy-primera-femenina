@@ -406,6 +406,8 @@ const spanish = {
   "admin.recoveryGenerate": "Generar código nuevo",
   "admin.recoveryCopied": "Código copiado",
   "admin.recoveryGenerated": "Código nuevo generado",
+  "admin.recoveryNoResults": "No hay participantes que coincidan con la búsqueda.",
+  "admin.recoveryNoUsers": "Todavía no hay participantes.",
   "adminStats.eyebrow": "Administración",
   "adminStats.title": "Puntos de jugadoras",
   "adminStats.description":
@@ -1192,6 +1194,8 @@ const ukrainian: Record<TranslationKey, string> = {
   "admin.recoveryGenerate": "Згенерувати новий код",
   "admin.recoveryCopied": "Код скопійовано",
   "admin.recoveryGenerated": "Новий код створено",
+  "admin.recoveryNoResults": "За цим запитом учасників не знайдено.",
+  "admin.recoveryNoUsers": "Учасників поки немає.",
   "adminStats.eyebrow": "Адміністрування",
   "adminStats.title": "Очки гравчинь",
   "adminStats.description":
@@ -1974,6 +1978,8 @@ const english: Record<TranslationKey, string> = {
   "admin.recoveryGenerate": "Generate new code",
   "admin.recoveryCopied": "Code copied",
   "admin.recoveryGenerated": "New code generated",
+  "admin.recoveryNoResults": "No participants match this search.",
+  "admin.recoveryNoUsers": "There are no participants yet.",
   "adminStats.eyebrow": "Administration",
   "adminStats.title": "Player points",
   "adminStats.description":
