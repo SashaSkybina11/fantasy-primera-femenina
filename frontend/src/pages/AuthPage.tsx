@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { IoIosFootball } from "react-icons/io";
 import { useAuth } from "../contexts/AuthContext";
@@ -133,6 +133,7 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
                 ? t("auth.createAccount")
                 : t("auth.signIn")}
           </button>
+          {!isRegister && <Link className="auth-forgot-link" to="/forgot-password">{t("auth.forgotPassword")}</Link>}
           <p className="switch-auth">
             {isRegister ? t("auth.hasAccount") : t("auth.newHere")}{" "}
             <button

@@ -11,6 +11,8 @@ import { audit, calculatePlayerPoints, currentGameweek, recalculateGameweek, syn
 
 import { applyTeamResults, normalizeGoalkeeperStats } from "../services/player-stats.js";
 import { applyPlayerPrices, previewPlayerPrices } from "../services/player-prices.js";
+import { createRecoveryCode, decryptRecoveryCode } from "../services/password-recovery.js";
+import { transferOwnedPrivateLeagues } from "../services/private-league-ownership.js";
 
 const router = Router();
 
@@ -152,6 +154,45 @@ router.get("/users", asyncRoute(async (_request, response) => {
     },
   });
   response.json(users.map(({ fantasyTeam, gameweekPoints, ...user }) => ({ ...user, budget: fantasyTeam?.budget ?? null, playerCount: fantasyTeam?._count.players ?? 0, totalPoints: gameweekPoints.reduce((sum, row) => sum + row.totalPoints, 0) })));
+}));
+
+router.get("/recovery-codes", asyncRoute(async (request, response) => {
+  const allUsers = await prisma.user.findMany({ select: { id: true } });
+  for (const user of allUsers) {
+    if (!(await prisma.passwordRecoveryCode.findUnique({ where: { userId: user.id }, select: { id: true } }))) {
+      await inTransaction(async tx => {
+        const code = await createRecoveryCode(tx, user.id);
+        const row = await tx.passwordRecoveryCode.findUniqueOrThrow({ where: { userId: user.id } });
+        await tx.passwordRecoveryEvent.create({ data: { userId: user.id, actorId: request.auth!.userId, action: "ADMIN_CODE_GENERATED" } });
+        await audit(tx, request.auth!.userId, AdminActionType.RECOVERY_CODE_ADMIN_GENERATED, "PasswordRecoveryCode", row.id, null, { userId: user.id, createdAt: row.createdAt });
+        void code;
+      });
+    }
+  }
+  const rows = await prisma.passwordRecoveryCode.findMany({ orderBy: { user: { name: "asc" } }, include: { user: { select: { id: true, name: true, email: true, fantasyTeam: { select: { name: true } } } } } });
+  response.json(rows.map(({ encryptedCode: _encryptedCode, codeHash: _codeHash, userId: _userId, ...row }) => ({ ...row, user: row.user })));
+}));
+
+router.get("/recovery-codes/:userId/reveal", asyncRoute(async (request, response) => {
+  const userId = z.string().cuid().parse(request.params.userId);
+  const row = await prisma.passwordRecoveryCode.findUnique({ where: { userId } });
+  if (!row) throw new ApiError(404, "RECOVERY_INVALID");
+  await prisma.passwordRecoveryEvent.create({ data: { userId, actorId: request.auth!.userId, action: "ADMIN_CODE_VIEWED" } });
+  response.json({ code: decryptRecoveryCode(row.encryptedCode), status: row.usedAt ? "USED" : row.lockedUntil && row.lockedUntil > new Date() ? "LOCKED" : "ACTIVE" });
+}));
+
+router.post("/recovery-codes/:userId/generate", asyncRoute(async (request, response) => {
+  const userId = z.string().cuid().parse(request.params.userId);
+  const result = await inTransaction(async tx => {
+    if (!(await tx.user.findUnique({ where: { id: userId }, select: { id: true } }))) throw new ApiError(404, "RECOVERY_INVALID");
+    const old = await tx.passwordRecoveryCode.findUnique({ where: { userId }, select: { id: true, createdAt: true, usedAt: true } });
+    const code = await createRecoveryCode(tx, userId);
+    const row = await tx.passwordRecoveryCode.findUniqueOrThrow({ where: { userId } });
+    await tx.passwordRecoveryEvent.create({ data: { userId, actorId: request.auth!.userId, action: "ADMIN_CODE_GENERATED" } });
+    await audit(tx, request.auth!.userId, AdminActionType.RECOVERY_CODE_ADMIN_GENERATED, "PasswordRecoveryCode", row.id, old, { userId, createdAt: row.createdAt });
+    return { code, createdAt: row.createdAt, status: "ACTIVE" };
+  });
+  response.json(result);
 }));
 
 router.get("/users/:id", asyncRoute(async (request, response) => {
@@ -334,8 +375,15 @@ router.get("/audit-log", asyncRoute(async (_request, response) => response.json(
 router.delete("/users/:id", asyncRoute(async (request, response) => {
   const id = z.string().cuid().parse(request.params.id);
   if (id === request.auth!.userId) throw new ApiError(400, "Нельзя удалить собственный аккаунт администратора");
-  const result = await prisma.user.deleteMany({ where: { id } });
-  if (!result.count) throw new ApiError(404, "Пользователь не найден");
+  const deleted = await inTransaction(async tx => {
+    const user = await tx.user.findUnique({ where: { id }, select: { avatarUrl: true } });
+    if (!user) throw new ApiError(404, "Пользователь не найден");
+    await transferOwnedPrivateLeagues(tx, id);
+    await tx.gameweekWinner.deleteMany({ where: { userId: id } });
+    await tx.user.delete({ where: { id } });
+    return user;
+  });
+  await removeAvatar(deleted.avatarUrl);
   response.status(204).send();
 }));
 

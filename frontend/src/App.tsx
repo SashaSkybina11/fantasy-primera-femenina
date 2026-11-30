@@ -32,6 +32,7 @@ import { SupportPage } from "./pages/SupportPage";
 import { AdminSupportPage } from "./pages/AdminSupportPage";
 import { AdminPostponedMatchesPage } from "./pages/AdminPostponedMatchesPage";
 import { IdealFivePage } from "./pages/IdealFivePage";
+import { ForgotPasswordPage } from "./pages/ForgotPasswordPage";
 
 function ProtectedLayout() {
   const { user, isLoading } = useAuth();
@@ -52,6 +53,7 @@ export function App() {
     <Routes>
       <Route path="/login" element={<AuthPage mode="login" />} />
       <Route path="/register" element={<AuthPage mode="register" />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route element={<ProtectedLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/profile" element={<ProfilePage />} />

@@ -9,6 +9,8 @@ import { inTransaction } from "../lib/transaction.js";
 import { authenticate } from "../middleware/auth.js";
 import { asyncRoute, ApiError } from "../utils/http.js";
 import { createNotification, type NotificationContents } from "../services/notifications.js";
+import { createRecoveryCode, recoveryHash, sameRecoveryCode } from "../services/password-recovery.js";
+import { createHash } from "node:crypto";
 
 const router = Router();
 const credentialsSchema = z.object({
@@ -18,6 +20,14 @@ const credentialsSchema = z.object({
 const registerSchema = credentialsSchema.extend({
   name: z.string().trim().min(2, "Введите имя").max(50),
 });
+const recoverySchema = z.object({ identifier: z.string().trim().min(1).max(254), code: z.string().trim().min(1).max(40), password: z.string().min(8).max(72), confirmPassword: z.string().min(8).max(72) });
+const recoveryRate = new Map<string, { count: number; resetAt: number }>();
+function allowRecovery(ip: string) {
+  const now = Date.now(); const current = recoveryRate.get(ip);
+  if (!current || now >= current.resetAt) { recoveryRate.set(ip, { count: 1, resetAt: now + 15 * 60_000 }); return true; }
+  if (current.count >= 10) return false;
+  current.count += 1; return true;
+}
 
 const welcomeNotification: NotificationContents = {
   es: { title: "¡Bienvenida al fantasy!", message: "Antes de que empiece el juego, lee las reglas. Para competir necesitas completar tu equipo con 10 jugadoras y elegir una capitana.", action: "Leer las reglas", url: "/rules" },
@@ -56,6 +66,7 @@ router.post("/register", asyncRoute(async (request, response) => {
       },
     });
     await tx.leagueMember.create({ data: { userId: created.id, leagueId: league.id } });
+    await createRecoveryCode(tx, created.id);
     const admin = await tx.user.findFirst({ where: { role: "ADMIN" }, orderBy: { createdAt: "asc" }, select: { id: true } });
     await createNotification(tx, {
       type: "GENERAL_ANNOUNCEMENT",
@@ -69,6 +80,47 @@ router.post("/register", asyncRoute(async (request, response) => {
   });
 
   response.status(201).json({ token: issueToken(user.id, user.sessionVersion), user: publicUser(user) });
+}));
+
+router.post("/recover-password", asyncRoute(async (request, response) => {
+  const ipHash = createHash("sha256").update(`${env.recoveryCodeSecret}:${request.ip || "unknown"}`).digest("hex");
+  const recentAttempts = await prisma.passwordRecoveryEvent.count({ where: { actorId: ipHash, action: "RECOVERY_REQUEST", createdAt: { gte: new Date(Date.now() - 15 * 60_000) } } });
+  if (recentAttempts >= 10 || !allowRecovery(request.ip || "unknown")) throw new ApiError(429, "RECOVERY_TRY_LATER");
+  await prisma.passwordRecoveryEvent.create({ data: { userId: "unknown", actorId: ipHash, action: "RECOVERY_REQUEST" } });
+  const input = recoverySchema.parse(request.body);
+  if (input.password !== input.confirmPassword) throw new ApiError(400, "RECOVERY_INVALID");
+  const identifier = input.identifier.trim();
+  const matches = await prisma.user.findMany({ where: { OR: [
+    { email: { equals: identifier.toLowerCase(), mode: "insensitive" } },
+    { name: { equals: identifier, mode: "insensitive" } },
+  ] }, select: { id: true }, take: 2 });
+  const user = matches.length === 1 ? matches[0] : null;
+  const replacementHash = await bcrypt.hash(input.password, 12);
+  if (user) {
+    const record = await prisma.passwordRecoveryCode.findUnique({ where: { userId: user.id } });
+    const codeHash = recoveryHash(input.code);
+    if (record && !record.usedAt && (!record.lockedUntil || record.lockedUntil <= new Date())) {
+      if (sameRecoveryCode(input.code, record.codeHash)) {
+        await inTransaction(async tx => {
+          const claimed = await tx.passwordRecoveryCode.updateMany({ where: { id: record.id, codeHash, usedAt: null, OR: [{ lockedUntil: null }, { lockedUntil: { lte: new Date() } }] }, data: { usedAt: new Date() } });
+          if (!claimed.count) throw new ApiError(400, "RECOVERY_INVALID");
+          await tx.user.update({ where: { id: user.id }, data: { passwordHash: replacementHash, sessionVersion: { increment: 1 } } });
+          const nextCode = await createRecoveryCode(tx, user.id);
+          await tx.passwordRecoveryEvent.create({ data: { userId: user.id, action: "PASSWORD_RECOVERED" } });
+          void nextCode;
+        });
+        return response.json({ ok: true });
+      }
+      await inTransaction(async tx => {
+        await tx.passwordRecoveryCode.updateMany({ where: { id: record.id, usedAt: null }, data: { attempts: { increment: 1 } } });
+        const updated = await tx.passwordRecoveryCode.findUnique({ where: { id: record.id }, select: { attempts: true, usedAt: true } });
+        if (updated && !updated.usedAt && updated.attempts >= 5) await tx.passwordRecoveryCode.updateMany({ where: { id: record.id, usedAt: null }, data: { lockedUntil: new Date(Date.now() + 15 * 60_000) } });
+      });
+    }
+  }
+  // Keep timing similar for unknown accounts and invalid codes.
+  await bcrypt.compare(input.password, "$2b$12$C6UzMDM.H6dfI/f/IKcEe.5TBzLqFj.TT3P0Wgj8sBr7Xc5K1h7fK");
+  throw new ApiError(400, "RECOVERY_INVALID");
 }));
 
 router.post("/login", asyncRoute(async (request, response) => {

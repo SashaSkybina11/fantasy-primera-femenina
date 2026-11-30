@@ -11,6 +11,8 @@ export const env = {
   port: Number(process.env.PORT ?? 4000),
   databaseUrl: required("DATABASE_URL"),
   jwtSecret: required("JWT_SECRET"),
+  // Keep existing deployments bootable; configure a dedicated value in production.
+  recoveryCodeSecret: required("RECOVERY_CODE_SECRET", process.env.JWT_SECRET),
   frontendUrl: process.env.FRONTEND_URL ?? "http://localhost:5173",
   isProduction:
     process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL),

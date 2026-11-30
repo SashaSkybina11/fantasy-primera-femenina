@@ -70,6 +70,7 @@ enum AdminActionType {
   GAMEWEEK_REOPENED
   WINNERS_CHANGED
   TEAM_BUDGET_ADJUSTED
+  RECOVERY_CODE_ADMIN_GENERATED
 }
 
 model User {
@@ -87,6 +88,7 @@ model User {
   contactConsent           Boolean               @default(false)
   favoriteClubId           String?
   fantasyTeam              FantasyTeam?
+  recoveryCode             PasswordRecoveryCode?
   memberships              LeagueMember[]
   gameweekSquads           UserGameweekSquad[]
   gameweekPoints           UserGameweekPoints[]
@@ -109,6 +111,30 @@ model User {
   updatedAt                DateTime              @updatedAt
 
   @@index([favoriteClubId])
+}
+
+model PasswordRecoveryCode {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  codeHash    String   @unique
+  encryptedCode String
+  createdAt   DateTime @default(now())
+  usedAt      DateTime?
+  attempts    Int      @default(0)
+  lockedUntil DateTime?
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([usedAt, createdAt])
+}
+
+model PasswordRecoveryEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  actorId   String?
+  action    String
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
 }
 
 model EmailChallenge {

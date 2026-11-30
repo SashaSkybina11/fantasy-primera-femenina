@@ -1201,6 +1201,17 @@ select:focus {
   background: var(--surface);
   color: var(--text);
 }
+.recovery-admin__help { margin: 0; padding: 0.8rem 1.25rem; }
+.recovery-admin__row { align-items: center; }
+.recovery-admin__actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.recovery-admin__actions .button { min-height: 2.4rem; padding: 0.5rem 0.7rem; font-size: 0.78rem; }
+.recovery-code-value { display: inline-block; width: fit-content; padding: 0.45rem 0.65rem; border: 1px solid var(--border); border-radius: 8px; color: var(--accent, #ffc400); background: var(--surface-soft); font-size: 0.95rem; letter-spacing: 0.06em; }
+.auth-forgot-link { display: block; margin-top: -0.25rem; text-align: right; color: var(--accent, #ffc400); font-size: 0.88rem; }
+@media (max-width: 600px) {
+  .recovery-admin__row { align-items: stretch; }
+  .recovery-admin__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .recovery-admin__actions .button:last-child { grid-column: 1 / -1; }
+}
 
 /* Team */
 .team-heading {
