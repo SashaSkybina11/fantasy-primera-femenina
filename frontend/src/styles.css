@@ -1252,7 +1252,7 @@ select:focus {
 .recovery-contact-actions .admin-contact span { font-size: 0.8rem; font-weight: 750; line-height: 1.25; }
 .recovery-contact-actions .admin-contact small { min-width: 0; color: var(--muted); font-size: 0.7rem; overflow-wrap: anywhere; }
 .recovery-contact-actions .admin-contact:hover { border-color: var(--accent); }
-.profile-recovery-code { gap: 1rem; }
+.profile-recovery-code { gap: 1rem; margin-top: clamp(1rem, 2.5vw, 1.5rem); }
 .profile-recovery-code__value { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
 .profile-recovery-code__value code { max-width: 100%; padding: 0.65rem 0.8rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-soft); color: var(--accent-strong); font-size: clamp(0.88rem, 3vw, 1rem); font-weight: 800; letter-spacing: 0.07em; overflow-wrap: anywhere; }
 .recovery-codes-page .page-heading > a {
@@ -1318,6 +1318,7 @@ select:focus {
   .recovery-contact-actions { grid-template-columns: minmax(0, 1fr); }
   .profile-recovery-code__value { align-items: stretch; flex-direction: column; }
   .profile-recovery-code__value .button { width: 100%; }
+  .profile-recovery-code { margin-top: 1rem; }
   .recovery-admin__search {
     padding: 0.7rem;
   }
