@@ -13,6 +13,7 @@ export function AdminPage() {
   const { locale, t } = useLocale();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState("");
+  const [budgetAmounts, setBudgetAmounts] = useState<Record<string, string>>({});
   const users = useQuery({
     queryKey: ["admin-users"],
     queryFn: api.adminUsers,
@@ -34,6 +35,15 @@ export function AdminPage() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["admin-users"] });
       toast.success(t("admin.userDeleted"));
+    },
+    onError: (error) => toast.error(error.message),
+  });
+  const adjustBudget = useMutation({
+    mutationFn: ({ id, amount }: { id: string; amount: number }) => api.adjustAdminUserBudget(id, amount),
+    onSuccess: (result, variables) => {
+      queryClient.setQueryData<import("../types").AdminUser[]>(["admin-users"], current => current?.map(member => member.id === variables.id ? { ...member, budget: result.budget } : member));
+      setBudgetAmounts(current => ({ ...current, [variables.id]: "" }));
+      toast.success(t("admin.budgetUpdated"));
     },
     onError: (error) => toast.error(error.message),
   });
@@ -92,6 +102,16 @@ export function AdminPage() {
                   ? t("league.teamNotCreated")
                   : formatEuro(member.budget, locale)}
               </small>
+              {member.budget != null && <div className="admin-budget-tools" aria-label={t("admin.adjustBudget")}>
+                <div className="admin-budget-tools__quick">
+                  {[1000, 5000, 10000].map(amount => <button type="button" className="button button--secondary" key={amount} disabled={adjustBudget.isPending} onClick={() => adjustBudget.mutate({ id: member.id, amount })}>+{formatEuro(amount, locale)}</button>)}
+                  <button type="button" className="button button--secondary" disabled={adjustBudget.isPending || member.budget < 1000} onClick={() => adjustBudget.mutate({ id: member.id, amount: -1000 })}>−{formatEuro(1000, locale)}</button>
+                </div>
+                <form onSubmit={event => { event.preventDefault(); const amount = Number(budgetAmounts[member.id]); if (Number.isSafeInteger(amount) && amount !== 0) adjustBudget.mutate({ id: member.id, amount }); }}>
+                  <input type="number" min="-10000000" max="10000000" step="1" inputMode="numeric" aria-label={t("admin.adjustBudgetAmount")} placeholder={t("admin.adjustBudgetAmount")} value={budgetAmounts[member.id] ?? ""} onChange={event => setBudgetAmounts(current => ({ ...current, [member.id]: event.target.value }))} />
+                  <button className="button" type="submit" disabled={adjustBudget.isPending || !budgetAmounts[member.id] || Number(budgetAmounts[member.id]) === 0}>{t("admin.applyBudgetChange")}</button>
+                </form>
+              </div>}
               {member.instagram && (
                 <a
                   href={`https://instagram.com/${member.instagram}`}

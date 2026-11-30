@@ -162,6 +162,23 @@ router.get("/users/:id", asyncRoute(async (request, response) => {
   response.json(publicUser);
 }));
 
+router.post("/users/:id/budget", asyncRoute(async (request, response) => {
+  const userId = z.string().cuid().parse(request.params.id);
+  const { amount } = z.object({ amount: z.number().int().min(-10000000).max(10000000).refine(value => value !== 0) }).parse(request.body);
+  const team = await prisma.fantasyTeam.findUnique({ where: { userId }, select: { id: true, budget: true } });
+  if (!team) throw new ApiError(404, "У пользователя нет команды");
+  const result = await inTransaction(async tx => {
+    const current = await tx.fantasyTeam.findUnique({ where: { id: team.id }, select: { budget: true } });
+    if (!current) throw new ApiError(404, "У пользователя нет команды");
+    const budget = current.budget + amount;
+    if (budget < 0) throw new ApiError(400, "Бюджет не может быть отрицательным");
+    const saved = await tx.fantasyTeam.update({ where: { id: team.id }, data: { budget } });
+    await audit(tx, request.auth!.userId, AdminActionType.TEAM_BUDGET_ADJUSTED, "FantasyTeam", team.id, { budget: current.budget }, { budget, amount, userId });
+    return { budget: saved.budget };
+  });
+  response.json(result);
+}));
+
 const gameweekSchema = z.object({ number: z.number().int().positive(), name: z.string().trim().min(2), startsAt: z.coerce.date(), endsAt: z.coerce.date(), marketOpenAt: z.coerce.date(), deadlineAt: z.coerce.date() });
 router.get("/gameweeks", asyncRoute(async (_request, response) => {
   await synchronizeGameweeks();

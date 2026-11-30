@@ -708,6 +708,7 @@ export const api = {
   previewPrices: (gameweekId: string) => request<PricePreview>(`/admin/gameweeks/${gameweekId}/player-prices`),
   applyPrices: (gameweekId: string, revision: string) => request<PricePreview>(`/admin/gameweeks/${gameweekId}/player-prices`, { method: "POST", body: JSON.stringify({ revision }) }),
   adminUsers: () => request<AdminUser[]>("/admin/users"),
+  adjustAdminUserBudget: (id: string, amount: number) => request<{ budget: number }>(`/admin/users/${id}/budget`, { method: "POST", body: JSON.stringify({ amount }) }),
   currentGameweek: () => request<Gameweek | null>("/gameweeks/current"),
   idealFiveHistory: () => request<import("../types").IdealFiveEntry[]>("/gameweeks/ideal-five"),
   saveIdealFive: (gameweekId: string, players: Array<{ playerId: string; slot: import("../types").IdealFiveSlot }>, awardBonuses: boolean) => request<import("../types").IdealFiveEntry[]>(`/gameweeks/${gameweekId}/ideal-five`, { method: "PUT", body: JSON.stringify({ players, awardBonuses }) }),
