@@ -13,6 +13,7 @@ import { useNavigate } from "react-router-dom";
 
 export function ProfilePage() {
   const profile = useQuery({ queryKey: ["profile"], queryFn: api.profile });
+  const recoveryCode = useQuery({ queryKey: ["my-recovery-code"], queryFn: api.myRecoveryCode, enabled: profile.data?.role === "USER" });
   const queryClient = useQueryClient();
   const { setUser, logout } = useAuth();
   const navigate = useNavigate();
@@ -92,6 +93,15 @@ export function ProfilePage() {
       navigate("/login", { replace: true });
     },
   });
+  const copyRecoveryCode = async () => {
+    if (!recoveryCode.data?.code) return;
+    try {
+      await navigator.clipboard.writeText(recoveryCode.data.code);
+      toast.success(t("profile.recoveryCodeCopied"));
+    } catch {
+      toast.error(t("error.generic"));
+    }
+  };
   if (profile.isLoading)
     return <div className="state-card"><Loader label={t("loading.profile")} /></div>;
   if (profile.isError || !profile.data)
@@ -231,6 +241,14 @@ export function ProfilePage() {
           </form>
         )}
       </section>
+      {data.role === "USER" && <section className="profile-card profile-recovery-code">
+        <div>
+          <p className="eyebrow">{t("profile.security")}</p>
+          <h2>{t("profile.recoveryCodeTitle")}</h2>
+          <p className="muted">{t("profile.recoveryCodeHelp")}</p>
+        </div>
+        {recoveryCode.isPending ? <Loader label={t("loading.app")} /> : recoveryCode.isError ? <p className="state-card state-card--error" role="alert">{t("error.generic")} <button type="button" className="button button--secondary" onClick={() => void recoveryCode.refetch()}>{t("matches.retry")}</button></p> : <div className="profile-recovery-code__value"><code>{recoveryCode.data.code}</code><button type="button" className="button button--secondary" onClick={() => void copyRecoveryCode()}>{t("profile.recoveryCodeCopy")}</button></div>}
+      </section>}
     <section className="profile-card profile-card--password">
         <div>
           <p className="eyebrow">{t("profile.security")}</p>

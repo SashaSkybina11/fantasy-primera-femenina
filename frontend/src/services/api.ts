@@ -650,6 +650,7 @@ export const api = {
   logout: () => request<void>("/auth/logout", { method: "POST" }),
   me: () => request<{ user: User }>("/auth/me"),
   profile: () => request<Profile>("/profile"),
+  myRecoveryCode: () => request<{ code: string; createdAt: string }>("/profile/recovery-code"),
   updateProfile: (form: FormData) =>
     request<Profile>("/profile", { method: "PATCH", body: form }),
   updatePassword: (payload: { currentPassword: string; newPassword: string }) =>

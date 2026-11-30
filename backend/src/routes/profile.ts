@@ -8,6 +8,7 @@ import { inTransaction } from "../lib/transaction.js";
 import { authenticate } from "../middleware/auth.js";
 import { asyncRoute, ApiError } from "../utils/http.js";
 import { transferOwnedPrivateLeagues } from "../services/private-league-ownership.js";
+import { createRecoveryCode, decryptRecoveryCode } from "../services/password-recovery.js";
 
 const router = Router();
 const profileSchema = z.object({
@@ -66,6 +67,25 @@ function serialize(user: {
     fantasyTeam: user.fantasyTeam,
   };
 }
+
+router.get(
+  "/recovery-code",
+  authenticate,
+  asyncRoute(async (request, response) => {
+    const userId = request.auth!.userId;
+    const recovery = await inTransaction(async tx => {
+      let row = await tx.passwordRecoveryCode.findUnique({ where: { userId } });
+      if (!row) {
+        await createRecoveryCode(tx, userId);
+        row = await tx.passwordRecoveryCode.findUniqueOrThrow({ where: { userId } });
+        await tx.passwordRecoveryEvent.create({ data: { userId, action: "USER_CODE_GENERATED" } });
+      }
+      await tx.passwordRecoveryEvent.create({ data: { userId, action: "USER_CODE_VIEWED" } });
+      return row;
+    });
+    response.json({ code: decryptRecoveryCode(recovery.encryptedCode), createdAt: recovery.createdAt });
+  }),
+);
 
 router.get(
   "/",

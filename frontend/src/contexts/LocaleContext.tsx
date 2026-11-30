@@ -28,7 +28,8 @@ const spanish = {
   "notifications.eyebrow": "Mensajes de la administración",
   "notifications.empty": "No tienes notificaciones nuevas.",
   "notifications.adminTitle": "Enviar notificaciones",
-  "notifications.adminHelp": "Elige una plantilla y destinatarios. Cada jugador recibirá el mensaje en el idioma de su aplicación.",
+  "notifications.adminHelp":
+    "Elige una plantilla y destinatarios. Cada jugador recibirá el mensaje en el idioma de su aplicación.",
   "notifications.template": "Plantilla",
   "notifications.audience": "Destinatarios",
   "notifications.allPlayers": "Todos los jugadores",
@@ -60,8 +61,10 @@ const spanish = {
   "notifications.noReaders": "Nadie ha leído este mensaje todavía.",
   "notifications.cancelSend": "Cancelar envío",
   "notifications.cancelled": "Envío cancelado",
-  "notifications.cancelledSuccess": "Notificación retirada de las bandejas de entrada.",
-  "notifications.cancelConfirm": "¿Retirar esta notificación de las bandejas de entrada de {{count}} destinatarios? Quienes ya la leyeron pudieron verla.",
+  "notifications.cancelledSuccess":
+    "Notificación retirada de las bandejas de entrada.",
+  "notifications.cancelConfirm":
+    "¿Retirar esta notificación de las bandejas de entrada de {{count}} destinatarios? Quienes ya la leyeron pudieron verla.",
   "notifications.saveTemplate": "Guardar plantilla",
   "notifications.templateSaved": "Plantilla guardada",
   "notifications.custom": "Anuncio personalizado",
@@ -294,8 +297,7 @@ const spanish = {
   "loading.players": "Cargando jugadoras…",
   "error.generic": "Algo salió mal. Inténtalo de nuevo.",
   "error.clubNotFound": "No se encontró el club. Inténtalo de nuevo.",
-  "error.memberNotFound":
-    "No se encontró al participante. Inténtalo de nuevo.",
+  "error.memberNotFound": "No se encontró al participante. Inténtalo de nuevo.",
   "auth.privateLeague": "Fantasy de fútbol sala femenino",
   "auth.futsal": "Fútbol sala.",
   "auth.your": "Tu",
@@ -327,7 +329,12 @@ const spanish = {
   "auth.loginError": "No se pudo iniciar sesión.",
   "auth.forgotPassword": "¿Olvidaste tu contraseña?",
   "auth.passwordRecovery": "Recuperar contraseña",
-  "auth.recoveryDescription": "Introduce tu cuenta y el código de recuperación que te facilitó la administración.",
+  "auth.recoveryDescription":
+    "El código necesario para recuperar la cuenta lo facilita el administrador.",
+  "auth.recoveryAdminHelp":
+    "Ponte en contacto con el administrador por email o Instagram para solicitar tu código.",
+  "auth.contactAdminEmail": "Escribir al administrador",
+  "auth.contactAdminInstagram": "Contactar por Instagram",
   "auth.identifier": "Usuario o email",
   "auth.recoveryCode": "Código de recuperación",
   "auth.recoveryCodePlaceholder": "Código FSP de 12 caracteres",
@@ -336,7 +343,8 @@ const spanish = {
   "auth.recoverPassword": "Recuperar contraseña",
   "auth.recoveryMismatch": "Las contraseñas no coinciden.",
   "auth.recoverySuccess": "Contraseña actualizada. Ya puedes iniciar sesión.",
-  "auth.recoveryInvalid": "No se pudo completar la recuperación. Comprueba los datos y el código.",
+  "auth.recoveryInvalid":
+    "No se pudo completar la recuperación. Comprueba los datos y el código.",
   "profile.space": "Tu espacio",
   "profile.title": "Mi perfil",
   "profile.teamName": "Nombre del equipo",
@@ -346,15 +354,23 @@ const spanish = {
   "profile.saveChanges": "Guardar cambios",
   "profile.cancel": "Cancelar",
   "profile.deleteAccountTitle": "Eliminar cuenta",
-  "profile.deleteAccountDescription": "Elimina permanentemente tu cuenta y tus datos.",
-  "profile.deleteAccountWarning": "La eliminación es permanente. Se borrarán tu perfil, equipo Fantasy, presupuesto, plantilla y puntos. Si eres propietario de una liga privada con otros miembros, la propiedad pasará al segundo participante que se unió; las ligas vacías se eliminarán.",
-  "profile.deleteAccountConfirm": "Estoy eliminando mi cuenta y entiendo que no se puede deshacer.",
+  "profile.deleteAccountDescription":
+    "Elimina permanentemente tu cuenta y tus datos.",
+  "profile.deleteAccountWarning":
+    "La eliminación es permanente. Se borrarán tu perfil, equipo Fantasy, presupuesto, plantilla y puntos. Si eres propietario de una liga privada con otros miembros, la propiedad pasará al segundo participante que se unió; las ligas vacías se eliminarán.",
+  "profile.deleteAccountConfirm":
+    "Estoy eliminando mi cuenta y entiendo que no se puede deshacer.",
   "profile.deleteAccount": "Eliminar cuenta",
   "profile.deletingAccount": "Eliminando cuenta…",
   "profile.saving": "Guardando…",
   "profile.saved": "Perfil guardado",
   "profile.avatarRemoved": "Avatar eliminado",
   "profile.security": "Seguridad",
+  "profile.recoveryCodeTitle": "Tu código para restablecer la contraseña",
+  "profile.recoveryCodeHelp":
+    "Guárdalo en un lugar seguro. Si olvidas tu contraseña, el administrador puede volver a facilitártelo.",
+  "profile.recoveryCodeCopy": "Copiar código",
+  "profile.recoveryCodeCopied": "Código copiado",
   "profile.passwordTitle": "Cambiar contraseña",
   "profile.passwordDescription":
     "Confirma tu contraseña actual para proteger tu cuenta.",
@@ -394,7 +410,8 @@ const spanish = {
   "admin.statusActive": "Activa",
   "admin.statusSuspended": "Suspendida",
   "admin.recoveryCodes": "Códigos de recuperación de contraseña",
-  "admin.recoveryCodesHelp": "Los códigos se muestran solo en esta área de administración.",
+  "admin.recoveryCodesHelp":
+    "Los códigos se muestran solo en esta área de administración.",
   "admin.recoverySearch": "Buscar por usuario, email o equipo",
   "admin.recoveryCreated": "Creado",
   "admin.recoveryStatus": "Estado del código",
@@ -406,7 +423,8 @@ const spanish = {
   "admin.recoveryGenerate": "Generar código nuevo",
   "admin.recoveryCopied": "Código copiado",
   "admin.recoveryGenerated": "Código nuevo generado",
-  "admin.recoveryNoResults": "No hay participantes que coincidan con la búsqueda.",
+  "admin.recoveryNoResults":
+    "No hay participantes que coincidan con la búsqueda.",
   "admin.recoveryNoUsers": "Todavía no hay participantes.",
   "adminStats.eyebrow": "Administración",
   "adminStats.title": "Puntos de jugadoras",
@@ -434,9 +452,11 @@ const spanish = {
   "adminStats.redCards": "Tarjetas rojas",
   "adminStats.cleanSheet": "Portería a cero",
   "adminStats.adjustment": "Ajuste",
-  "adminStats.playerAdjustmentHelp": "Usa un valor negativo para quitar puntos. El motivo solo lo ve la administración.",
+  "adminStats.playerAdjustmentHelp":
+    "Usa un valor negativo para quitar puntos. El motivo solo lo ve la administración.",
   "adminStats.savePlayerAdjustment": "Guardar ajuste de puntos de la jugadora",
-  "adminStats.playerAdjustmentSaved": "Ajuste de puntos de la jugadora guardado y jornada recalculada",
+  "adminStats.playerAdjustmentSaved":
+    "Ajuste de puntos de la jugadora guardado y jornada recalculada",
   "adminStats.reason": "Motivo",
   "adminStats.save": "Guardar y recalcular",
   "adminStats.saved": "Estadísticas guardadas y clasificación recalculada",
@@ -447,7 +467,8 @@ const spanish = {
   "adminStats.participant": "Participante",
   "adminStats.selectParticipant": "Selecciona un participante",
   "adminStats.searchParticipant": "Buscar por nombre o correo electrónico",
-  "adminStats.reasonMinLength": "Escribe al menos 3 caracteres para indicar el motivo.",
+  "adminStats.reasonMinLength":
+    "Escribe al menos 3 caracteres para indicar el motivo.",
   "adminStats.addPoints": "Aplicar ajuste",
   "adminStats.adjustmentSaved": "Ajuste aplicado y clasificación recalculada",
   "adminStats.price": "Precio de la jugadora",
@@ -464,7 +485,8 @@ const spanish = {
     "Resultado general e historial de tus jornadas semanales.",
   "leaderboard.overall": "Clasificación general",
   "leaderboard.myGameweeks": "Mis jornadas",
-  "leaderboard.selectParticipant": "Selecciona a un participante para ver sus jornadas.",
+  "leaderboard.selectParticipant":
+    "Selecciona a un participante para ver sus jornadas.",
   "squad.purchasePrice": "Precio de compra",
   "squad.initialPrice": "Precio inicial",
   "squad.priceUnknown": "No registrado",
@@ -490,12 +512,17 @@ const spanish = {
   "rules.captainTitle": "Quinteto ideal de la jornada",
   "rules.captainBody":
     "Cada participante debe elegir una capitana de su quinteto inicial. La capitana obtiene el doble de puntos.",
-  "rules.idealFiveIntro": "Cada semana se actualiza el Quinteto ideal según la sección oficial Actualidad – Primera FS Iberdrola del sitio web de la RFEF.",
-  "rules.idealFivePoints": "Cada jugadora seleccionada recibe +3 puntos Fantasy y +100 € de valor en el mercado por cada aparición.",
-  "rules.idealFiveBench": "Los +3 puntos se aplican aunque la jugadora esté en el banquillo Fantasy. El premio corresponde a quienes tengan a la jugadora en su plantilla de 10.",
-  "rules.idealFivePrice": "Los +100 € de valor se suman una sola vez por cada aparición en el Quinteto ideal.",
+  "rules.idealFiveIntro":
+    "Cada semana se actualiza el Quinteto ideal según la sección oficial Actualidad – Primera FS Iberdrola del sitio web de la RFEF.",
+  "rules.idealFivePoints":
+    "Cada jugadora seleccionada recibe +3 puntos Fantasy y +100 € de valor en el mercado por cada aparición.",
+  "rules.idealFiveBench":
+    "Los +3 puntos se aplican aunque la jugadora esté en el banquillo Fantasy. El premio corresponde a quienes tengan a la jugadora en su plantilla de 10.",
+  "rules.idealFivePrice":
+    "Los +100 € de valor se suman una sola vez por cada aparición en el Quinteto ideal.",
   "idealFive.title": "Quinteto ideal",
-  "idealFive.heading": "Quinteto ideal de la jornada {{number}} en la Primera FS Iberdrola",
+  "idealFive.heading":
+    "Quinteto ideal de la jornada {{number}} en la Primera FS Iberdrola",
   "idealFive.empty": "El quinteto de esta jornada todavía no se ha publicado.",
   "idealFive.source": "Abrir la fuente oficial de la RFEF",
   "idealFive.goalkeeper": "Portera",
@@ -510,7 +537,8 @@ const spanish = {
   "idealFive.slotPivot": "Pívot",
   "idealFive.slotCloser": "Cierre",
   "idealFive.slotWinger": "Ala",
-  "idealFive.adminHelp": "Elige una jugadora por posición. Debe haber una portera, un pívot, un cierre y dos alas.",
+  "idealFive.adminHelp":
+    "Elige una jugadora por posición. Debe haber una portera, un pívot, un cierre y dos alas.",
   "idealFive.incomplete": "Completa las cinco posiciones antes de guardar.",
   "idealFive.noRounds": "Todavía no se ha publicado ningún quinteto.",
   "idealFive.rewardMode": "Modo de publicación",
@@ -575,7 +603,8 @@ const spanish = {
   "team.checking": "Comprobando…",
   "team.autoSave": "Los cambios se guardan automáticamente",
   "team.autoSaving": "Guardando cambios…",
-  "team.autoSavePending": "Los cambios se guardarán automáticamente cuando la plantilla cumpla los requisitos.",
+  "team.autoSavePending":
+    "Los cambios se guardarán automáticamente cuando la plantilla cumpla los requisitos.",
   "team.saveLineup": "Guardar plantilla",
   "team.updated": "Plantilla actualizada",
   "team.captainSet": "Capitana asignada",
@@ -754,7 +783,8 @@ const spanish = {
   "calendar.description":
     "Calendario oficial de Primera División Fútbol Sala Femenino",
   "calendar.open": "Abrir calendario RFEF",
-  "calendar.official": "Calendario Primera División Fútbol Sala Femenino 2026-27",
+  "calendar.official":
+    "Calendario Primera División Fútbol Sala Femenino 2026-27",
   "calendar.resultsTitle": "Resultados",
   "calendar.resultsDescription":
     "Resultados oficiales de la jornada en la web de la RFEF.",
@@ -779,9 +809,11 @@ const spanish = {
   "standings.relegationDescription": "los tres últimos equipos.",
   "footer.contactAdmin": "Contactar con la administración",
   "support.title": "Chat con la administración",
-  "support.description": "Escribe al administrador. Puedes adjuntar hasta 5 fotos o archivos.",
+  "support.description":
+    "Escribe al administrador. Puedes adjuntar hasta 5 fotos o archivos.",
   "support.adminInbox": "Mensajes de jugadores",
-  "support.empty": "Todavía no tienes mensajes. Escribe tu consulta para iniciar el chat.",
+  "support.empty":
+    "Todavía no tienes mensajes. Escribe tu consulta para iniciar el chat.",
   "support.noConversations": "Todavía no hay mensajes de jugadores.",
   "support.selectConversation": "Elige una conversación para responder.",
   "support.messagePlaceholder": "Escribe tu mensaje...",
@@ -816,7 +848,8 @@ const ukrainian: Record<TranslationKey, string> = {
   "notifications.eyebrow": "Повідомлення адміністрації",
   "notifications.empty": "У тебе поки немає сповіщень.",
   "notifications.adminTitle": "Надіслати сповіщення",
-  "notifications.adminHelp": "Обери шаблон і отримувачів. Кожен гравець отримає повідомлення мовою свого застосунку.",
+  "notifications.adminHelp":
+    "Обери шаблон і отримувачів. Кожен гравець отримає повідомлення мовою свого застосунку.",
   "notifications.template": "Шаблон",
   "notifications.audience": "Отримувачі",
   "notifications.allPlayers": "Усі гравці",
@@ -848,8 +881,10 @@ const ukrainian: Record<TranslationKey, string> = {
   "notifications.noReaders": "Це повідомлення ще ніхто не прочитав.",
   "notifications.cancelSend": "Скасувати надсилання",
   "notifications.cancelled": "Надсилання скасовано",
-  "notifications.cancelledSuccess": "Сповіщення прибрано зі скриньок отримувачів.",
-  "notifications.cancelConfirm": "Прибрати сповіщення зі скриньок {{count}} отримувачів? Ті, хто вже прочитав його, могли побачити повідомлення.",
+  "notifications.cancelledSuccess":
+    "Сповіщення прибрано зі скриньок отримувачів.",
+  "notifications.cancelConfirm":
+    "Прибрати сповіщення зі скриньок {{count}} отримувачів? Ті, хто вже прочитав його, могли побачити повідомлення.",
   "notifications.saveTemplate": "Зберегти шаблон",
   "notifications.templateSaved": "Шаблон збережено",
   "notifications.custom": "Власне оголошення",
@@ -1115,9 +1150,14 @@ const ukrainian: Record<TranslationKey, string> = {
   "auth.loginError": "Не вдалося увійти.",
   "auth.forgotPassword": "Забули пароль?",
   "auth.passwordRecovery": "Відновлення пароля",
-  "auth.recoveryDescription": "Введіть акаунт і код відновлення, який надав адміністратор.",
+  "auth.recoveryDescription":
+    "Код, потрібний для відновлення акаунта, надає адміністратор.",
+  "auth.recoveryAdminHelp":
+    "Напишіть адміністратору на email або в Instagram, щоб попросити код.",
+  "auth.contactAdminEmail": "Написати адміністратору",
+  "auth.contactAdminInstagram": "Написати в Instagram",
   "auth.identifier": "Логін або email",
-  "auth.recoveryCode": "Код відновлення",
+  "auth.recoveryCode": "Код відновлення(у адміністратора)",
   "auth.recoveryCodePlaceholder": "Код FSP із 12 символів",
   "auth.newPassword": "Новий пароль",
   "auth.confirmNewPassword": "Повторіть новий пароль",
@@ -1135,14 +1175,21 @@ const ukrainian: Record<TranslationKey, string> = {
   "profile.cancel": "Скасувати",
   "profile.deleteAccountTitle": "Видалити акаунт",
   "profile.deleteAccountDescription": "Акаунт і дані буде видалено назавжди.",
-  "profile.deleteAccountWarning": "Видалення незворотне. Буде видалено профіль, fantasy-команду, бюджет, склад і очки. Якщо ви власник приватної ліги з іншими учасниками, право власності перейде учаснику, який приєднався другим; порожні ліги буде видалено.",
-  "profile.deleteAccountConfirm": "Я видаляю свій акаунт і розумію, що це неможливо скасувати.",
+  "profile.deleteAccountWarning":
+    "Видалення незворотне. Буде видалено профіль, fantasy-команду, бюджет, склад і очки. Якщо ви власник приватної ліги з іншими учасниками, право власності перейде учаснику, який приєднався другим; порожні ліги буде видалено.",
+  "profile.deleteAccountConfirm":
+    "Я видаляю свій акаунт і розумію, що це неможливо скасувати.",
   "profile.deleteAccount": "Видалити акаунт",
   "profile.deletingAccount": "Видаляємо акаунт…",
   "profile.saving": "Зберігаємо…",
   "profile.saved": "Профіль збережено",
   "profile.avatarRemoved": "Аватар видалено",
   "profile.security": "Безпека",
+  "profile.recoveryCodeTitle": "Код для скидання пароля",
+  "profile.recoveryCodeHelp":
+    "Збережіть його в надійному місці. Якщо забудете пароль, адміністратор зможе надати код повторно.",
+  "profile.recoveryCodeCopy": "Скопіювати код",
+  "profile.recoveryCodeCopied": "Код скопійовано",
   "profile.passwordTitle": "Змінити пароль",
   "profile.passwordDescription":
     "Підтвердьте поточний пароль, щоб захистити свій акаунт.",
@@ -1182,7 +1229,8 @@ const ukrainian: Record<TranslationKey, string> = {
   "admin.statusActive": "Активний",
   "admin.statusSuspended": "Призупинений",
   "admin.recoveryCodes": "Коди відновлення паролів",
-  "admin.recoveryCodesHelp": "Коди доступні лише в цьому розділі адміністрування.",
+  "admin.recoveryCodesHelp":
+    "Коди доступні лише в цьому розділі адміністрування.",
   "admin.recoverySearch": "Пошук за користувачем, email або командою",
   "admin.recoveryCreated": "Створено",
   "admin.recoveryStatus": "Статус коду",
@@ -1221,9 +1269,11 @@ const ukrainian: Record<TranslationKey, string> = {
   "adminStats.redCards": "Червоні картки",
   "adminStats.cleanSheet": "Сухий матч",
   "adminStats.adjustment": "Коригування",
-  "adminStats.playerAdjustmentHelp": "Введіть від’ємне число, щоб зняти очки. Причину бачить лише адміністрація.",
+  "adminStats.playerAdjustmentHelp":
+    "Введіть від’ємне число, щоб зняти очки. Причину бачить лише адміністрація.",
   "adminStats.savePlayerAdjustment": "Зберегти коригування очок гравчині",
-  "adminStats.playerAdjustmentSaved": "Коригування очок гравчині збережено, тур перераховано",
+  "adminStats.playerAdjustmentSaved":
+    "Коригування очок гравчині збережено, тур перераховано",
   "adminStats.reason": "Причина",
   "adminStats.save": "Зберегти й перерахувати",
   "adminStats.saved": "Статистику збережено, рейтинг перераховано",
@@ -1251,7 +1301,8 @@ const ukrainian: Record<TranslationKey, string> = {
     "Загальний результат та історія ваших щотижневих турів.",
   "leaderboard.overall": "Загальний рейтинг",
   "leaderboard.myGameweeks": "Мої тури",
-  "leaderboard.selectParticipant": "Оберіть учасника, щоб переглянути його тури.",
+  "leaderboard.selectParticipant":
+    "Оберіть учасника, щоб переглянути його тури.",
   "squad.purchasePrice": "Ціна придбання",
   "squad.initialPrice": "Початкова ціна",
   "squad.priceUnknown": "Не збережено",
@@ -1277,10 +1328,14 @@ const ukrainian: Record<TranslationKey, string> = {
   "rules.captainTitle": "Краща п'ятірка тижня",
   "rules.captainBody":
     "Щотижня оновлюється Краща п'ятірка тижня за версією офіційного розділу Actualidad – Primera FS Iberdrola на сайті RFEF.",
-  "rules.idealFiveIntro": "Щотижня оновлюється Краща п'ятірка тижня за версією офіційного розділу Actualidad – Primera FS Iberdrola на сайті RFEF.",
-  "rules.idealFivePoints": "Кожна гравчиня, яка потрапила до Кращої п'ятірки тижня, отримує +3 бали до результату у Fantasy та +100 € до вартості на трансферному ринку.",
-  "rules.idealFiveBench": "+3 бали нараховуються, навіть якщо гравчиня перебуває в запасі Fantasy. Бонус отримують усі учасники, у чиїй команді з 10 гравчинь вона є.",
-  "rules.idealFivePrice": "+100 € до вартості нараховується один раз за кожне потрапляння до Кращої п'ятірки.",
+  "rules.idealFiveIntro":
+    "Щотижня оновлюється Краща п'ятірка тижня за версією офіційного розділу Actualidad – Primera FS Iberdrola на сайті RFEF.",
+  "rules.idealFivePoints":
+    "Кожна гравчиня, яка потрапила до Кращої п'ятірки тижня, отримує +3 бали до результату у Fantasy та +100 € до вартості на трансферному ринку.",
+  "rules.idealFiveBench":
+    "+3 бали нараховуються, навіть якщо гравчиня перебуває в запасі Fantasy. Бонус отримують усі учасники, у чиїй команді з 10 гравчинь вона є.",
+  "rules.idealFivePrice":
+    "+100 € до вартості нараховується один раз за кожне потрапляння до Кращої п'ятірки.",
   "idealFive.title": "Ідеальна п'ятірка",
   "idealFive.heading": "Краща п'ятірка туру {{number}} у Primera FS Iberdrola",
   "idealFive.empty": "Кращу п'ятірку цього туру ще не опубліковано.",
@@ -1297,7 +1352,8 @@ const ukrainian: Record<TranslationKey, string> = {
   "idealFive.slotPivot": "Стовп",
   "idealFive.slotCloser": "Захисниця",
   "idealFive.slotWinger": "Фланг",
-  "idealFive.adminHelp": "Оберіть гравчинь на позиції воротарки, стовпа, захисниці та двох флангів.",
+  "idealFive.adminHelp":
+    "Оберіть гравчинь на позиції воротарки, стовпа, захисниці та двох флангів.",
   "idealFive.incomplete": "Заповніть усі п'ять позицій перед збереженням.",
   "idealFive.noRounds": "Ще не опубліковано жодної п'ятірки.",
   "idealFive.rewardMode": "Режим публікації",
@@ -1362,7 +1418,8 @@ const ukrainian: Record<TranslationKey, string> = {
   "team.checking": "Перевіряємо…",
   "team.autoSave": "Зміни зберігаються автоматично",
   "team.autoSaving": "Зберігаємо зміни…",
-  "team.autoSavePending": "Зміни збережуться автоматично, коли склад відповідатиме вимогам.",
+  "team.autoSavePending":
+    "Зміни збережуться автоматично, коли склад відповідатиме вимогам.",
   "team.saveLineup": "Зберегти склад",
   "team.updated": "Склад оновлено",
   "team.captainSet": "Капітанку призначено",
@@ -1597,7 +1654,8 @@ const english: Record<TranslationKey, string> = {
   "notifications.eyebrow": "Messages from the administration",
   "notifications.empty": "You have no notifications yet.",
   "notifications.adminTitle": "Send notifications",
-  "notifications.adminHelp": "Choose a template and recipients. Each player receives the message in their app language.",
+  "notifications.adminHelp":
+    "Choose a template and recipients. Each player receives the message in their app language.",
   "notifications.template": "Template",
   "notifications.audience": "Recipients",
   "notifications.allPlayers": "All players",
@@ -1629,8 +1687,10 @@ const english: Record<TranslationKey, string> = {
   "notifications.noReaders": "No one has read this message yet.",
   "notifications.cancelSend": "Cancel send",
   "notifications.cancelled": "Send cancelled",
-  "notifications.cancelledSuccess": "Notification removed from recipients' inboxes.",
-  "notifications.cancelConfirm": "Remove this notification from {{count}} recipients' inboxes? Anyone who already read it may have seen the message.",
+  "notifications.cancelledSuccess":
+    "Notification removed from recipients' inboxes.",
+  "notifications.cancelConfirm":
+    "Remove this notification from {{count}} recipients' inboxes? Anyone who already read it may have seen the message.",
   "notifications.saveTemplate": "Save template",
   "notifications.templateSaved": "Template saved",
   "notifications.custom": "Custom announcement",
@@ -1899,7 +1959,12 @@ const english: Record<TranslationKey, string> = {
   "auth.loginError": "Could not sign in.",
   "auth.forgotPassword": "Forgot password?",
   "auth.passwordRecovery": "Password recovery",
-  "auth.recoveryDescription": "Enter your account and the recovery code provided by an administrator.",
+  "auth.recoveryDescription":
+    "The code required to recover your account is provided by an administrator.",
+  "auth.recoveryAdminHelp":
+    "Contact the administrator by email or Instagram to request your code.",
+  "auth.contactAdminEmail": "Email the administrator",
+  "auth.contactAdminInstagram": "Contact on Instagram",
   "auth.identifier": "Username or email",
   "auth.recoveryCode": "Recovery code",
   "auth.recoveryCodePlaceholder": "12-character FSP code",
@@ -1908,7 +1973,8 @@ const english: Record<TranslationKey, string> = {
   "auth.recoverPassword": "Recover password",
   "auth.recoveryMismatch": "The passwords do not match.",
   "auth.recoverySuccess": "Password updated. You can now sign in.",
-  "auth.recoveryInvalid": "Recovery could not be completed. Check the details and code.",
+  "auth.recoveryInvalid":
+    "Recovery could not be completed. Check the details and code.",
   "profile.space": "Your space",
   "profile.title": "My profile",
   "profile.teamName": "Team name",
@@ -1918,15 +1984,23 @@ const english: Record<TranslationKey, string> = {
   "profile.saveChanges": "Save changes",
   "profile.cancel": "Cancel",
   "profile.deleteAccountTitle": "Delete account",
-  "profile.deleteAccountDescription": "Permanently delete your account and data.",
-  "profile.deleteAccountWarning": "Deletion is permanent. Your profile, fantasy team, budget, squad and points will be deleted. If you own a private league with other members, ownership will pass to the second member to join; empty leagues will be deleted.",
-  "profile.deleteAccountConfirm": "I am deleting my account and understand this cannot be undone.",
+  "profile.deleteAccountDescription":
+    "Permanently delete your account and data.",
+  "profile.deleteAccountWarning":
+    "Deletion is permanent. Your profile, fantasy team, budget, squad and points will be deleted. If you own a private league with other members, ownership will pass to the second member to join; empty leagues will be deleted.",
+  "profile.deleteAccountConfirm":
+    "I am deleting my account and understand this cannot be undone.",
   "profile.deleteAccount": "Delete account",
   "profile.deletingAccount": "Deleting account…",
   "profile.saving": "Saving…",
   "profile.saved": "Profile saved",
   "profile.avatarRemoved": "Avatar removed",
   "profile.security": "Security",
+  "profile.recoveryCodeTitle": "Password recovery code",
+  "profile.recoveryCodeHelp":
+    "Keep it somewhere safe. If you forget your password, the administrator can provide the code again.",
+  "profile.recoveryCodeCopy": "Copy code",
+  "profile.recoveryCodeCopied": "Code copied",
   "profile.passwordTitle": "Change password",
   "profile.passwordDescription":
     "Confirm your current password to protect your account.",
@@ -1966,7 +2040,8 @@ const english: Record<TranslationKey, string> = {
   "admin.statusActive": "Active",
   "admin.statusSuspended": "Suspended",
   "admin.recoveryCodes": "Password recovery codes",
-  "admin.recoveryCodesHelp": "Codes are available only in this administration area.",
+  "admin.recoveryCodesHelp":
+    "Codes are available only in this administration area.",
   "admin.recoverySearch": "Search by user, email or team",
   "admin.recoveryCreated": "Created",
   "admin.recoveryStatus": "Code status",
@@ -2005,9 +2080,11 @@ const english: Record<TranslationKey, string> = {
   "adminStats.redCards": "Red cards",
   "adminStats.cleanSheet": "Clean sheet",
   "adminStats.adjustment": "Adjustment",
-  "adminStats.playerAdjustmentHelp": "Enter a negative value to remove points. Only admins can see the reason.",
+  "adminStats.playerAdjustmentHelp":
+    "Enter a negative value to remove points. Only admins can see the reason.",
   "adminStats.savePlayerAdjustment": "Save player points adjustment",
-  "adminStats.playerAdjustmentSaved": "Player points adjustment saved and gameweek recalculated",
+  "adminStats.playerAdjustmentSaved":
+    "Player points adjustment saved and gameweek recalculated",
   "adminStats.reason": "Reason",
   "adminStats.save": "Save and recalculate",
   "adminStats.saved": "Statistics saved and standings recalculated",
@@ -2034,7 +2111,8 @@ const english: Record<TranslationKey, string> = {
   "leaderboard.description": "Overall results and your gameweek history.",
   "leaderboard.overall": "Overall standings",
   "leaderboard.myGameweeks": "My gameweeks",
-  "leaderboard.selectParticipant": "Select a participant to view their gameweeks.",
+  "leaderboard.selectParticipant":
+    "Select a participant to view their gameweeks.",
   "squad.purchasePrice": "Purchase price",
   "squad.initialPrice": "Initial price",
   "squad.priceUnknown": "Not recorded",
@@ -2060,12 +2138,17 @@ const english: Record<TranslationKey, string> = {
   "rules.captainTitle": "Ideal Five of the Week",
   "rules.captainBody":
     "Each participant must choose a captain from their starting five. The captain earns double points.",
-  "rules.idealFiveIntro": "The Ideal Five of the Week is updated weekly according to the official Actualidad – Primera FS Iberdrola section on the RFEF website.",
-  "rules.idealFivePoints": "Each selected player receives +3 Fantasy points and +€100 in transfer market value for each appearance.",
-  "rules.idealFiveBench": "The +3 points apply even if the player is on the Fantasy bench. The bonus goes to everyone who owns her in their 10-player squad.",
-  "rules.idealFivePrice": "+€100 is added to the player's value once for each appearance in the Ideal Five.",
+  "rules.idealFiveIntro":
+    "The Ideal Five of the Week is updated weekly according to the official Actualidad – Primera FS Iberdrola section on the RFEF website.",
+  "rules.idealFivePoints":
+    "Each selected player receives +3 Fantasy points and +€100 in transfer market value for each appearance.",
+  "rules.idealFiveBench":
+    "The +3 points apply even if the player is on the Fantasy bench. The bonus goes to everyone who owns her in their 10-player squad.",
+  "rules.idealFivePrice":
+    "+€100 is added to the player's value once for each appearance in the Ideal Five.",
   "idealFive.title": "Ideal Five",
-  "idealFive.heading": "Ideal Five of Gameweek {{number}} in Primera FS Iberdrola",
+  "idealFive.heading":
+    "Ideal Five of Gameweek {{number}} in Primera FS Iberdrola",
   "idealFive.empty": "This gameweek's Ideal Five has not been published yet.",
   "idealFive.source": "Open the official RFEF source",
   "idealFive.goalkeeper": "Goalkeeper",
@@ -2080,11 +2163,13 @@ const english: Record<TranslationKey, string> = {
   "idealFive.slotPivot": "Pivot",
   "idealFive.slotCloser": "Defender",
   "idealFive.slotWinger": "Wing",
-  "idealFive.adminHelp": "Choose one player for each position: goalkeeper, pivot, defender and two wingers.",
+  "idealFive.adminHelp":
+    "Choose one player for each position: goalkeeper, pivot, defender and two wingers.",
   "idealFive.incomplete": "Fill all five positions before saving.",
   "idealFive.noRounds": "No Ideal Five has been published yet.",
   "idealFive.rewardMode": "Publication mode",
-  "idealFive.publishOnly": "Publish the Ideal Five only, without Fantasy rewards",
+  "idealFive.publishOnly":
+    "Publish the Ideal Five only, without Fantasy rewards",
   "idealFive.publishRewards": "Publish and award +3 points and +€100",
   "nav.idealFive": "Ideal Five",
   "rules.marketTitle": "Transfer market",
@@ -2145,7 +2230,8 @@ const english: Record<TranslationKey, string> = {
   "team.checking": "Checking…",
   "team.autoSave": "Changes save automatically",
   "team.autoSaving": "Saving changes…",
-  "team.autoSavePending": "Changes will save automatically once your lineup meets the requirements.",
+  "team.autoSavePending":
+    "Changes will save automatically once your lineup meets the requirements.",
   "team.saveLineup": "Save lineup",
   "team.updated": "Lineup updated",
   "team.captainSet": "Captain assigned",
@@ -2347,7 +2433,8 @@ const english: Record<TranslationKey, string> = {
   "standings.relegationDescription": "the bottom three teams.",
   "footer.contactAdmin": "Contact the administrator",
   "support.title": "Chat with the administrator",
-  "support.description": "Message the administrator. You can attach up to 5 photos or files.",
+  "support.description":
+    "Message the administrator. You can attach up to 5 photos or files.",
   "support.adminInbox": "Player messages",
   "support.empty": "No messages yet. Send a message to start the chat.",
   "support.noConversations": "There are no player messages yet.",
@@ -2428,18 +2515,16 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
       .forEach((meta) => {
         meta.setAttribute("content", dictionaries[locale]["home.description"]);
       });
-    document
-      .querySelector('meta[property="og:locale"]')
-      ?.setAttribute(
-        "content",
-        {
-          es: "es_ES",
-          uk: "uk_UA",
-          en: "en_GB",
-          pt: "pt_PT",
-          "pt-BR": "pt_BR",
-        }[locale],
-      );
+    document.querySelector('meta[property="og:locale"]')?.setAttribute(
+      "content",
+      {
+        es: "es_ES",
+        uk: "uk_UA",
+        en: "en_GB",
+        pt: "pt_PT",
+        "pt-BR": "pt_BR",
+      }[locale],
+    );
     localStorage.setItem(storageKey, locale);
     return () => {
       document.removeEventListener("invalid", invalid, true);
